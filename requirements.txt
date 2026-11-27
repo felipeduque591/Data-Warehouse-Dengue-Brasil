@@ -1,0 +1,16 @@
+# Manipulação e análise de dados
+pandas>=2.0.0
+numpy>=1.26.0
+duckdb>=1.0.0
+
+# Conexão e carga no PostgreSQL
+SQLAlchemy>=2.0.0
+psycopg2-binary>=2.9.9
+python-dotenv>=1.0.0
+
+# Extração de APIs e automação Web (TabNet / Zenodo)
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+
+# Leitura de planilhas Excel (SINISA)
+openpyxl>=3.1.0

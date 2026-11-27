@@ -1,0 +1,39 @@
+# ==========================================
+# Credenciais e variáveis de ambiente locais
+# ==========================================
+.env
+.env.local
+
+# ==========================================
+# Dados brutos pesados (não versionar no Git)
+# ==========================================
+dados_dengue/
+dados_brdwgd/
+dados_indicadores/
+*.parquet
+*.part
+*.dbf
+*.zip
+
+# ==========================================
+# Ambientes virtuais e caches do Python
+# ==========================================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==========================================
+# Jupyter Notebook
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# Sistema operacional e editor (VS Code)
+# ==========================================
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
