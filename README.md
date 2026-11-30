@@ -18,22 +18,22 @@ O banco de dados (`sql/schema.sql`) foi projetado para consultas analíticas (**
 ### Tabelas Fato
 | Tabela | Grão | Principais Métricas | Período |
 | :--- | :--- | :--- | :---: |
-| `f_notificacao_dengue` | Município × Semana Epidemiológica × Perfil | `qtd_notificacoes`, `obito` | 2012–2025 |
-| `f_clima` | Município × Semana Epidemiológica | `precipitacao_mm`, `temperatura_media`, `temperatura_maxima`, `temperatura_minima`, `umidade_relativa` | 2010–2023 |
+| `f_notificacao_dengue` | Município × Semana Epidemiológica × Perfil | `qtd_notificacoes`, `obito` | 2010–2025 |
+| `f_clima` | Município × Semana Epidemiológica | `precipitacao_mm`, `temperatura_media`, `temperatura_maxima`, `temperatura_minima`, `umidade_relativa` | 2010–2025 |
 | `f_indicadores_municipais` | Município × Ano | `populacao`, `pib_per_capita`, `idhm`, `indice_gini`, `mortalidade_infantil`, `acs`, `ubs`, `despesas`, `abast_agua`, `esgoto`, `populacao_urbana` | 2010–2025 |
 
 ### Views Analíticas
-* **`vw_dengue_anual_municipio`:** cruza notificações e óbitos pré-agregados por ano com os 11 indicadores municipais e calcula automaticamente a taxa de incidência por 100 mil habitantes (`taxa_incidencia_100k`).
-* **`vw_dengue_semanal_clima`:** cruza notificações e óbitos agregados por semana epidemiológica com as variáveis meteorológicas da `f_clima`, preservando semanas com zero casos.
+- **`vw_dengue_anual_municipio`:** cruza notificações e óbitos pré-agregados por ano com os 11 indicadores municipais e calcula automaticamente a taxa de incidência por 100 mil habitantes (`taxa_incidencia_100k`).
+- **`vw_dengue_semanal_clima`:** cruza notificações e óbitos agregados por semana epidemiológica com as variáveis meteorológicas da `f_clima`, preservando semanas com zero casos.
 
 ---
 
 ## 2. Tecnologias Utilizadas
 
-* **Banco de Dados:** PostgreSQL (DDL, índices OLAP, *views* analíticas e carga em lote via `COPY` + `ON CONFLICT DO UPDATE`).
-* **Linguagem e ETL:** Python 3.13+, Jupyter Notebook (`etl_dw_dengue.ipynb`).
-* **Processamento de Dados:** `pandas`, `numpy`, `duckdb` (agregação semanal direta sobre arquivos Parquet), `openpyxl`.
-* **Integração e Coleta:** `SQLAlchemy`, `psycopg2-binary`, `python-dotenv`, `requests`, `beautifulsoup4` (automação de formulários TabNet/DATASUS e APIs REST/OData).
+- **Banco de Dados:** PostgreSQL (DDL, índices OLAP, *views* analíticas e carga em lote via `COPY` + `ON CONFLICT DO UPDATE` / `TRUNCATE` transacional).
+- **Linguagem e ETL:** Python 3.13+, Jupyter Notebook (`etl_dw_dengue.ipynb`).
+- **Processamento de Dados:** `pandas`, `numpy`, `duckdb` (agregação semanal em baixo consumo de memória sobre arquivos Parquet), `openpyxl`.
+- **Integração e Coleta:** `SQLAlchemy`, `psycopg2-binary`, `python-dotenv`, `requests`, `beautifulsoup4` (automação de formulários TabNet/DATASUS, downloads resumíveis via HTTP `Range` e APIs REST/OData).
 
 ---
 
@@ -50,15 +50,15 @@ DW_Dengue/
 └── README.md                 # Documentação do projeto
 ```
 
-> **Nota sobre dados brutos:** As pastas `dados_dengue/`, `dados_brdwgd/` e `dados_indicadores/` não são versionadas no Git devido ao alto volume de dados (gigabytes). O `.gitignore` garante que nem esses arquivos nem o `.env` com credenciais locais sejam enviados ao repositório.
+> **Nota sobre dados brutos:** As pastas `dados_dengue/`, `dados_era5/` e `dados_indicadores/` não são versionadas no Git devido ao alto volume de dados (gigabytes). O `.gitignore` garante que nem esses arquivos nem o `.env` com credenciais locais sejam enviados ao repositório.
 
 ---
 
 ## 4. Como Reproduzir o Projeto
 
 ### Pré-requisitos
-* Python 3.10 ou superior
-* PostgreSQL instalado e em execução
+- Python 3.10 ou superior
+- PostgreSQL instalado e em execução
 
 ### Passo a passo
 
@@ -91,12 +91,12 @@ DW_Dengue/
    ```
 
 5. **Disponibilize os arquivos locais não automatizados via API:**
-   * `dados_dengue/` — CSVs anuais de notificações de dengue do SINAN (`DENGBR12.csv` a `DENGBR25.csv`).
-   * `dados_indicadores/despesas/` — CSV exportado do SIOPS (`dados_SIOPS.csv`).
-   * `dados_indicadores/snis/` — CSV da série histórica do SNIS (2010–2022).
-   * `dados_indicadores/sinisa/` — Planilhas `.xlsx` municipais de Água e Esgoto do SINISA (2023+).
+   - `dados_dengue/` — CSVs anuais de notificações de dengue do SINAN (`DENGBR10.csv` a `DENGBR25.csv`).
+   - `dados_indicadores/despesas/` — CSV exportado do SIOPS (`dados_SIOPS.csv`).
+   - `dados_indicadores/snis/` — CSV da série histórica do SNIS (2010–2022).
+   - `dados_indicadores/sinisa/` — Planilhas `.xlsx` municipais de Água e Esgoto do SINISA (2023–2024).
 
-   *(As bases do IBGE, SUS, Zenodo/BR-DWGD, Ipeadata e TabNet/DATASUS — SIM, SINASC, CNES UBS e CNES ACS — são baixadas automaticamente pelo notebook.)*
+   *(As bases do IBGE, SUS, Zenodo/ERA5-Land (`brclim`), Ipeadata e TabNet/DATASUS — SIM, SINASC, CNES UBS e CNES ACS — são baixadas automaticamente pelo notebook.)*
 
 6. **Execute o pipeline:**
    Abra `etl_dw_dengue.ipynb` no VS Code ou Jupyter e execute as células em ordem (**Seção 0** até **Seção 6**).
@@ -134,15 +134,16 @@ LIMIT 10;
 | **Localidades** | IBGE — API de Localidades | Automática (REST API) | [servicodados.ibge.gov.br/api/v1/localidades](https://servicodados.ibge.gov.br/api/v1/localidades/municipios) |
 | **Regiões de Saúde** | Ministério da Saúde / OpenDataSUS | Automática (ZIP/CSV) | [OpenDataSUS — Macrorregiões e Regiões de Saúde](https://opendatasus.saude.gov.br/) |
 | **Dengue (Notificações e Óbitos)** | SINAN / DATASUS (`DENGBR`) | Local (`dados_dengue/`) | [DATASUS / OpenDataSUS — SINAN Dengue](https://datasus.saude.gov.br/transferencia-de-arquivos/) |
-| **Clima Municipal** | BR-DWGD (*Brazilian Daily Weather Gridded Data*) | Automática (API Zenodo + DuckDB) | Xavier, A. C., Scanlon, B. R., King, C. W., & Alves, A. I. (2022). *New improved Brazilian daily weather gridded data (1961–2020)*. International Journal of Climatology. [Zenodo Record 7824920](https://zenodo.org/records/7824920) |
+| **Clima Municipal** | ERA5-Land — Indicadores Zonais Municipais (`brclim` / Copernicus ECMWF) | Automática (API Zenodo + DuckDB) | Saldanha, R., Akbarinia, R., Pedroso, M., Ribeiro, M., Cardoso, C., Pena, E., Valiati, V., & Barcellos, C. (2024). *Zonal statistics datasets of climate indicators for Brazilian municipalities*. Environmental Data Science. [Zenodo Community `brclim`](https://zenodo.org/communities/brclim) |
 | **População e PIB Municipal** | IBGE / SIDRA (Censos 2010/2022, EstimaPop, PIB) | Automática (API SIDRA) | [apisidra.ibge.gov.br](https://apisidra.ibge.gov.br/) (Tabelas 202, 4714, 6579 e 5938) |
 | **IDHM e Índice de Gini** | Atlas do Desenvolvimento Humano / Ipeadata | Automática (API OData4) | [ipeadata.gov.br/api/odata4](http://www.ipeadata.gov.br/api/odata4) (`ADH_IDHM`, `ADH_GINI`) |
 | **Mortalidade Infantil** | SIM (Óbitos Infantis) e SINASC (Nascidos Vivos) | Automática (TabNet/DATASUS) | [tabnet.datasus.gov.br](http://tabnet.datasus.gov.br/) |
 | **Estrutura de Saúde (UBS e ACS)** | CNES — Estabelecimentos e Profissionais (CBO 515105) | Automática (TabNet/DATASUS) | [tabnet.datasus.gov.br](http://tabnet.datasus.gov.br/) |
 | **Despesas em Saúde** | SIOPS — Ministério da Saúde (Indicador 2.1, R$/hab) | Local (`dados_indicadores/despesas/`) | [SIOPS — Sistema de Informações sobre Orçamentos Públicos em Saúde](https://www.gov.br/saude/pt-br/acesso-a-informacao/siops) |
-| **Saneamento e Urbanização** | SNIS (≤ 2022) e SINISA (≥ 2023) — Ministério das Cidades | Local (`snis/` e `sinisa/`) | [SNIS](https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/snis) / [SINISA](https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa) |
+| **Saneamento e Urbanização** | SNIS (≤ 2022) e SINISA (2023–2024) — Ministério das Cidades | Local (`snis/` e `sinisa/`) | [SNIS](https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/snis) / [SINISA](https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa) |
 
 ### Notas Metodológicas
-* **Compatibilização IBGE (6 vs. 7 dígitos):** Sistemas legados do DATASUS (SINAN, SIM, SINASC, CNES) utilizam os 6 primeiros dígitos do código municipal (sem o dígito verificador). O pipeline realiza o cruzamento padronizado com a chave oficial de 7 dígitos da `d_localidade`.
-* **Interpolação Populacional (2023):** Como o IBGE não publicou a EstimaPop para 2023, a população municipal desse ano é estimada pela média aritmética entre o Censo 2022 e a EstimaPop 2024.
-* **Transição SNIS → SINISA:** A série de abastecimento de água e esgotamento sanitário utiliza o SNIS até 2022 e os indicadores oficiais do SINISA (`IAG0001` e `IES0001`) a partir de 2023, com teto metodológico de 100% para percentuais.
+- **Compatibilização IBGE (6 vs. 7 dígitos):** Sistemas legados do DATASUS (SINAN, SIM, SINASC, CNES) utilizam os 6 primeiros dígitos do código municipal (sem o dígito verificador). O pipeline realiza o cruzamento padronizado com a chave oficial de 7 dígitos da `d_localidade`.
+- **Homogeneidade Climática (ERA5-Land):** Toda a série 2010–2025 de `f_clima` utiliza exclusivamente os indicadores zonais municipais derivados do ERA5-Land (`brclim`/Zenodo), adotando a **média espacial (`mean`)** dentro do polígono municipal para todas as variáveis e a **temperatura média diária nativa** (`2m_temperature_mean`). A agregação por semana epidemiológica (padrão SINAN/CDC, domingo a sábado) aplica `SUM` para precipitação, `MAX`/`MIN` para extremos térmicos e `AVG` para temperatura média e umidade relativa.
+- **Interpolação Populacional (2023):** Como o IBGE não publicou a EstimaPop para 2023, a população municipal desse ano é estimada pela média aritmética entre o Censo 2022 e a EstimaPop 2024.
+- **Transição SNIS → SINISA e Lacunas Oficiais:** A série de abastecimento de água e esgotamento sanitário utiliza o SNIS até 2022 e os indicadores oficiais do SINISA (`IAG0001` e `IES0001`) em 2023–2024, com teto metodológico de 100%. Valores ainda não consolidados oficialmente (como PIB Municipal nos anos mais recentes, IDHM/Gini censitários e SINISA 2025) são mantidos como `NULL` sem imputação artificial.

@@ -8,7 +8,7 @@
 # Dados brutos pesados (não versionar no Git)
 # ==========================================
 dados_dengue/
-dados_brdwgd/
+dados_era5/
 dados_indicadores/
 *.parquet
 *.part
