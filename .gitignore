@@ -10,6 +10,7 @@
 dados_dengue/
 dados_era5/
 dados_indicadores/
+export_zenodo_v1.0/
 *.parquet
 *.part
 *.dbf
