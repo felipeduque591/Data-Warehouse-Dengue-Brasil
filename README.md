@@ -142,6 +142,34 @@ LIMIT 10;
 | **Despesas em Saúde** | SIOPS — Ministério da Saúde (Indicador 2.1, R$/hab) | Local (`dados_indicadores/despesas/`) | [SIOPS — Sistema de Informações sobre Orçamentos Públicos em Saúde](https://www.gov.br/saude/pt-br/acesso-a-informacao/siops) |
 | **Saneamento e Urbanização** | SNIS (≤ 2022) e SINISA (2023–2024) — Ministério das Cidades | Local (`snis/` e `sinisa/`) | [SNIS](https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/snis) / [SINISA](https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa) |
 
+## 7. Visualização Interativa — Observatório da Dengue (Tableau Public)
+
+[![Tableau Public](https://img.shields.io/badge/Tableau_Public-Observat%C3%B3rio_da_Dengue-E97627?style=for-the-badge&logo=tableau&logoColor=white)]([URL_DO_TABLEAU_PUBLIC](https://public.tableau.com/shared/ZJWQ6FZ4Y?:display_count=n&:origin=viz_share_link))
+
+Para facilitar a exploração dos dados integrados no `dw_dengue` (2010–2025) por pesquisadores e gestores de saúde, foi desenvolvido um painel interativo publicado no **Tableau Public**. A interface consome diretamente a arquitetura em **Constelação de Fatos** (notificações, indicadores municipais e clima) e organiza a navegação em cinco módulos inspirados no modelo de Donabedian adaptado à vigilância epidemiológica.
+
+> **Acesso direto:** [Abrir Observatório da Dengue no Tableau Public]([URL_DO_TABLEAU_PUBLIC](https://public.tableau.com/shared/ZJWQ6FZ4Y?:display_count=n&:origin=viz_share_link))
+
+<!-- Opcional: descomente após salvar um print da Página 1 em docs/ -->
+<!-- ![Prévia do Observatório da Dengue](docs/preview_observatorio.png) -->
+
+### Estrutura dos Painéis
+
+| Página | Eixo Analítico | Principais Recursos e Visualizações |
+| :--- | :--- | :--- |
+| **1. Panorama** | Desfechos Epidemiológicos | Cartões de KPIs nacionais, mapa coroplético municipal dinâmico (incidência, mortalidade, letalidade e notificações) e análise de quadrante/desempenho territorial. |
+| **2. Contexto e Estrutura** | Determinantes Socioambientais e Saúde | Cruzamento dinâmico de 10 indicadores estruturais (saneamento, IDHM, Gini, PIB per capita, UBS, ACS, despesas em saúde) contra desfechos da dengue via mapa, comparativo regional e dispersão com regressão linear ($R^2$ e p-valor). |
+| **3. Perfil e Sazonalidade** | Dinâmica Temporal e Demográfica | Série histórica anual (2010–2025) com eixo duplo (volume × letalidade), curva sazonal por Semana Epidemiológica e Estação, pirâmide etária por sexo e taxa de letalidade por faixa etária. |
+| **4. Dinâmica Climática** | Variáveis Meteorológicas | Seletor dinâmico para temperaturas (média, máxima e mínima), precipitação e umidade relativa (ERA5-Land), com mapa municipal, defasagem semanal (*lag* climático × notificações) e série interanual. |
+| **5. Governança e Metodologia** | Transparência e Reprodutibilidade | Documentação da arquitetura dimensional, inventário das fontes integradas, glossário de fórmulas/agregações, limitações metodológicas e licença aberta (**CC BY 4.0**). |
+
+### Recursos de Interatividade e Notas Técnicas
+
+* **Filtros Globais Sincronizados:** `Ano`, `Macrorregião`, `UF`, `Regional de Saúde` e `Cidade` atuam de forma integrada entre as páginas analíticas, além de filtragem cruzada por clique nos mapas.
+* **Parâmetros Dinâmicos:** permitem alternar métricas epidemiológicas, determinantes estruturais, variáveis climáticas e o limiar mínimo de casos (*corte de casos*) para evitar distorções na letalidade de municípios com baixo volume de notificações.
+* **Rigidez de Agregação:** indicadores estruturais e climáticos são agregados pela **média** no recorte selecionado para evitar somas cumulativas artificiais entre anos ou municípios.
+* **Ressalva Metodológica (ES 2020+):** a migração das notificações do Espírito Santo do SINAN para o e-SUS VS a partir de 2020 está sinalizada nas notas de rodapé e na página de Governança.
+
 ### Notas Metodológicas
 - **Compatibilização IBGE (6 vs. 7 dígitos):** Sistemas legados do DATASUS (SINAN, SIM, SINASC, CNES) utilizam os 6 primeiros dígitos do código municipal (sem o dígito verificador). O pipeline realiza o cruzamento padronizado com a chave oficial de 7 dígitos da `d_localidade`.
 - **Homogeneidade Climática (ERA5-Land):** Toda a série 2010–2025 de `f_clima` utiliza exclusivamente os indicadores zonais municipais derivados do ERA5-Land (`brclim`/Zenodo), adotando a **média espacial (`mean`)** dentro do polígono municipal para todas as variáveis e a **temperatura média diária nativa** (`2m_temperature_mean`). A agregação por semana epidemiológica (padrão SINAN/CDC, domingo a sábado) aplica `SUM` para precipitação, `MAX`/`MIN` para extremos térmicos e `AVG` para temperatura média e umidade relativa.
