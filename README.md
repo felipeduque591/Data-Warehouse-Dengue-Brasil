@@ -144,14 +144,14 @@ LIMIT 10;
 
 ## 7. Visualização Interativa — Observatório da Dengue (Tableau Public)
 
-[![Tableau Public](https://img.shields.io/badge/Tableau_Public-Observat%C3%B3rio_da_Dengue-E97627?style=for-the-badge&logo=tableau&logoColor=white)]([URL_DO_TABLEAU_PUBLIC](https://public.tableau.com/shared/ZJWQ6FZ4Y?:display_count=n&:origin=viz_share_link))
+[![Tableau Public](https://img.shields.io/badge/Tableau_Public-Observat%C3%B3rio_da_Dengue-E97627?style=for-the-badge&logo=tableau&logoColor=white)]((https://public.tableau.com/shared/TZGPPN9F9?:display_count=n&:origin=viz_share_link))
 
 Para facilitar a exploração dos dados integrados no `dw_dengue` (2010–2025) por pesquisadores e gestores de saúde, foi desenvolvido um painel interativo publicado no **Tableau Public**. A interface consome diretamente a arquitetura em **Constelação de Fatos** (notificações, indicadores municipais e clima) e organiza a navegação em cinco módulos inspirados no modelo de Donabedian adaptado à vigilância epidemiológica.
 
-> **Acesso direto:** [Abrir Observatório da Dengue no Tableau Public]([URL_DO_TABLEAU_PUBLIC](https://public.tableau.com/shared/ZJWQ6FZ4Y?:display_count=n&:origin=viz_share_link))
+> **Acesso direto:** [Abrir Observatório da Dengue no Tableau Public](https://public.tableau.com/shared/TZGPPN9F9?:display_count=n&:origin=viz_share_link)
 
 <!-- Opcional: descomente após salvar um print da Página 1 em docs/ -->
-<!-- ![Prévia do Observatório da Dengue](docs/preview_observatorio.png) -->
+![Prévia do Observatório da Dengue](docs/preview_observatorio.png)
 
 ### Estrutura dos Painéis
 
