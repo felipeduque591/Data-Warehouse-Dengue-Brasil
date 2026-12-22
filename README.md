@@ -269,6 +269,7 @@ Se utilizar este repositório, o painel ou a base de dados em pesquisas ou publi
 - Identificação explícita do escopo, do status encerrado e da transição para a futura versão 2.0.0.
 - Correções no comando de clonagem, na ativação do ambiente virtual e no BibTeX.
 - Padronização das informações sobre Python, estrutura do repositório, disponibilidade dos indicadores, contagem de indicadores e licenças do código e dos dados.
+- Revisão do DICIONARIO_DE_DADOS.md contra o sql/schema.sql, com tipos, precisões, restrições, índices e colunas das views detalhados.
 - Nenhuma alteração nos dados consolidados, no esquema dimensional ou no pipeline ETL.
 
 ### v1.0.0 — 2026
