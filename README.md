@@ -1,6 +1,6 @@
 # Data Warehouse Dengue Brasil (`dw_dengue`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24680132.svg)](https://doi.org/10.5281/zenodo.24680132)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25534859.svg)](https://doi.org/10.5281/zenodo.25534859)
 [![Tableau Public](https://img.shields.io/badge/Tableau%20Public-Observat%C3%B3rio%20da%20Dengue-E97627)](https://public.tableau.com/shared/ZJWQ6FZ4Y?:display_count=n&:origin=viz_share_link)
 [![Dados: CC BY 4.0](https://img.shields.io/badge/Dados-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Código: MIT](https://img.shields.io/badge/C%C3%B3digo-MIT-blue.svg)](LICENSE)
@@ -8,7 +8,7 @@
 > **Versão desta documentação:** 1.0.1  
 > **Escopo:** dengue, 2010–2025  
 > **Status:** versão 1 encerrada  
-> **DOI do conjunto de dados:** https://doi.org/10.5281/zenodo.24680132
+> **DOI do conjunto de dados:** https://doi.org/10.5281/zenodo.25534859
 >
 > Esta versão corresponde ao modelo original centrado em dengue. A versão 2.0.0, em desenvolvimento, ampliará o escopo para dengue, zika e chikungunya e terá um esquema incompatível com o modelo descrito neste README.
 
@@ -234,7 +234,7 @@ Para facilitar a exploração dos dados integrados no `dw_dengue` (2010–2025) 
 
 O conjunto de dados consolidado do `dw_dengue` — tabelas fato e dimensões em formato aberto, acompanhadas do dicionário de dados — está arquivado no **Zenodo**.
 
-- **Conjunto de dados no Zenodo (DOI):** https://doi.org/10.5281/zenodo.24680132
+- **Conjunto de dados no Zenodo (DOI):** https://doi.org/10.5281/zenodo.25534859
 - **Painel interativo (Tableau Public):** [Observatório da Dengue (2010–2025)](https://public.tableau.com/shared/ZJWQ6FZ4Y?:display_count=n&:origin=viz_share_link)
 
 ### Licenças
@@ -251,11 +251,12 @@ Se utilizar este repositório, o painel ou a base de dados em pesquisas ou publi
 ```bibtex
 @dataset{santos_2026_dw_dengue,
   author    = {Santos, Felipe Duque dos},
-  title     = {dw\_dengue: Data Warehouse Municipal de Dengue, Determinantes Socioambientais e Clima no Brasil (2010--2025)},
+  title     = {DW Dengue Brasil: Data Warehouse Multidimensional de Dengue, Clima (ERA5-Land) e Indicadores Municipais (2010--2025)},
+  version   = {1.0.1},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24680132},
-  url       = {https://doi.org/10.5281/zenodo.24680132}
+  doi       = {10.5281/zenodo.25534859},
+  url       = {https://doi.org/10.5281/zenodo.25534859}
 }
 ```
 
